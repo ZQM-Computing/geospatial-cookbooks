@@ -38,7 +38,7 @@ Production implementation, new licenses, full dataset cleanup, fieldwork, and
 ongoing support are separate. The diagnostic does not include a certified survey,
 engineering opinion, environmental site assessment, or regulatory determination.
 
-Request a 20-minute fit call with [ZQM Computing](mailto:alexzelenski@outlook.com)
+Request a 20-minute fit call with [ZQM Computing](mailto:zqmcomputing@gmail.com)
 about the recurring task, tools, frequency, desired output, and approximate
 deadline. Do not send credentials or confidential datasets through ordinary
 email or public GitHub issues. Contracting identity, commercial terms and
