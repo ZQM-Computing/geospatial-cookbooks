@@ -25,6 +25,27 @@ For the complete portfolio inventory and topic rationale, see the [annotated coo
 
 Start with the [five hero cookbook evidence quickstarts](docs/five-hero-evidence-quickstarts.md): **DuckDB missing-coverage screening**, **COG source-integrity QA**, **measured GeoParquet/GeoJSON comparisons**, **STAC asset integrity**, and **offline GeoPandas spatial reasoning checks**. Each link leads to an actual example with a reproducible command and an explicit explanation of what its synthetic result cannot prove. This is a curated technical discovery path, not a verified customer case study or a claim of benchmark superiority.
 
+
+## Prerequisites
+
+The index itself has no runtime prerequisites and is not installed. Each cookbook is an independent project with its own language/runtime, dependency set, license, data inputs, and validation commands. Read that repository's prerequisites before installing tools; do not install the entire geospatial stack globally.
+
+## Data provenance and licensing
+
+The curated quickstarts use synthetic or local fixtures unless a cookbook explicitly documents a real external source. A synthetic test demonstrates only the bounded processing path and does not establish source rights, positional accuracy, regulatory validity, or production suitability. Each repository's own LICENSE governs its code; upstream data, libraries, container images, and external services retain their own terms. Follow the individual README's provenance and redistribution notes.
+
+## Security and privacy
+
+Geospatial data can reveal homes, critical infrastructure, utility assets, field observations, and other sensitive locations. Review source rights, privacy classification, credentials, network exposure, and output destinations before running examples or publishing results. Never commit private datasets, credentials, signed URLs, or sensitive operational configuration. The index does not certify the security posture of its linked repositories.
+
+## Performance and operational limits
+
+The five hero quickstarts and cookbook benchmarks are bounded, workload-specific evidence. They are not a cross-tool ranking, universal speedup claim, capacity guarantee, or production certification. Compare methods using representative data, pinned dependency versions, documented hardware, reproducible parameters, and explicit correctness checks.
+
+## Maintenance
+
+Maintained by ZQM Computing as a documentation index. The canonical repository manifest, cookbook quality gates, and repository documentation standard are the maintenance references. The index does not automatically validate the current state of every linked repository; use each repository's exact-head workflow results and dated evidence when making adoption decisions.
+
 ## Quickstart
 
 This repository is an index, not an installable geospatial stack. Choose the smallest repository that addresses your task, open its README, and install only that project's documented prerequisites. Do not install every stack dependency globally: GDAL, PostGIS/pgRouting, DuckDB, STAC services, and browser examples have different runtime requirements.
