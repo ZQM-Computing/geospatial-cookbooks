@@ -13,6 +13,8 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![GitHub](https://img.shields.io/github/stars/ZQM-Computing/geospatial-cookbooks?style=social)
 [![CI](https://github.com/ZQM-Computing/geospatial-cookbooks/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/geospatial-cookbooks/actions/workflows/ci.yml)
 
+## Purpose and scope
+
 The ZQM Computing geospatial cookbook series provides practical GIS and spatial-data engineering examples across desktop GIS, spatial databases, Python analysis, geospatial formats, data discovery, and web mapping. Each repository documents its own prerequisites and validation scope; this index does not imply a deployed end-to-end stack.
 
 ## Start with a working example
@@ -219,7 +221,7 @@ Desktop (QGIS) → Conversion (GDAL) → Python (GeoPandas) → System of Record
   → Serving (OGC API – Features)
 ```
 
-## Repository role and status
+## Status
 
 **Status:** Active, public.
 
@@ -317,6 +319,14 @@ geospatial-cookbooks/
 ├── LICENSE
 └── CONTRIBUTING.md
 ```
+
+## Coordinate reference systems and spatial semantics
+
+This repository is an index of independent geospatial cookbooks, not a spatial dataset or processing pipeline. It does not define one global CRS/SRID, axis order, or unit convention. Each cookbook is responsible for documenting its own coordinate semantics, transformations, and validation limits; do not transfer CRS assumptions from one repository to another.
+
+## Relationships
+
+This repository is the documentation index for the ZQM Computing geospatial cookbook series. Links in the catalogue describe related projects and workflows; they do not imply shared runtime dependencies, automated data flow, deployment coupling, or an integrated production stack unless a specific repository documents and validates that relationship.
 
 ## Contributing
 
