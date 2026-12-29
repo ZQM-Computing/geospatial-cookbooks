@@ -13,42 +13,30 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![GitHub](https://img.shields.io/github/stars/ZQM-Computing/geospatial-cookbooks?style=social)
 [![CI](https://github.com/ZQM-Computing/geospatial-cookbooks/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/geospatial-cookbooks/actions/workflows/ci.yml)
 
+
 ## Purpose and scope
 
 The ZQM Computing geospatial cookbook series provides practical GIS and spatial-data engineering examples across desktop GIS, spatial databases, Python analysis, geospatial formats, data discovery, and web mapping. Each repository documents its own prerequisites and validation scope; this index does not imply a deployed end-to-end stack.
 
-## Start with a working example
+Geospatial developers, GIS analysts, and data engineers who want one doorway into the whole series. Each linked repository documents its own examples and validation. This index is a subject-matter map, not proof that every repository is a production dependency or that the stack is deployed as one integrated system.
 
-Choose a GIS question and run one of the five evidence quickstarts below. They use local or synthetic fixtures, show the command and expected scope, and state what the result does not establish. This repository is the **documentation index** for the ZQM Computing cookbook series—not an installable stack, deployed service, or verified end-to-end integration.
+## Status
 
-For the complete portfolio inventory and topic rationale, see the [annotated cookbook directory](https://github.com/ZQM-Computing/ZQM-Computing/blob/main/COOKBOOKS.md). Its entries describe intended coverage; they do not certify implementation completeness, current CI health, or production readiness.
+**Status:** Active, public.
 
-## Five answer-first GIS quickstarts
+**What this repository is:** The umbrella index for the ZQM Computing geospatial cookbook series — one doorway into every pattern repository, organized by stack layer from format conversion (GDAL) through storage and indexing (PostGIS, H3, GeoParquet) to serving (OGC API, STAC, vector tiles). It also carries the series' repository documentation standard.
 
-Start with the [five hero cookbook evidence quickstarts](docs/five-hero-evidence-quickstarts.md): **DuckDB missing-coverage screening**, **COG source-integrity QA**, **measured GeoParquet/GeoJSON comparisons**, **STAC asset integrity**, and **offline GeoPandas spatial reasoning checks**. Each link leads to an actual example with a reproducible command and an explicit explanation of what its synthetic result cannot prove. This is a curated technical discovery path, not a verified customer case study or a claim of benchmark superiority.
+**What it contributes:** The map of the portfolio. Each linked repository documents its own layer in depth; this repository is how a reader finds the right one, and it is portfolio evidence of the breadth of the geospatial engineering practice behind ZQM Computing.
 
+**Standing:** This repository is a documentation index. Its references and its own CI should be verified independently; a completed documentation pass does not establish production readiness or end-to-end integration. The pattern repositories do not depend on this index at runtime, and no deployment depends on it.
 
 ## Prerequisites
 
 The index itself has no runtime prerequisites and is not installed. Each cookbook is an independent project with its own language/runtime, dependency set, license, data inputs, and validation commands. Read that repository's prerequisites before installing tools; do not install the entire geospatial stack globally.
 
-## Data provenance and licensing
-
-The curated quickstarts use synthetic or local fixtures unless a cookbook explicitly documents a real external source. A synthetic test demonstrates only the bounded processing path and does not establish source rights, positional accuracy, regulatory validity, or production suitability. Each repository's own LICENSE governs its code; upstream data, libraries, container images, and external services retain their own terms. Follow the individual README's provenance and redistribution notes.
-
-## Security and privacy
-
-Geospatial data can reveal homes, critical infrastructure, utility assets, field observations, and other sensitive locations. Review source rights, privacy classification, credentials, network exposure, and output destinations before running examples or publishing results. Never commit private datasets, credentials, signed URLs, or sensitive operational configuration. The index does not certify the security posture of its linked repositories.
-
-## Performance and operational limits
-
-The five hero quickstarts and cookbook benchmarks are bounded, workload-specific evidence. They are not a cross-tool ranking, universal speedup claim, capacity guarantee, or production certification. Compare methods using representative data, pinned dependency versions, documented hardware, reproducible parameters, and explicit correctness checks.
-
-## Maintenance
-
-Maintained by ZQM Computing as a documentation index. The canonical repository manifest, cookbook quality gates, and repository documentation standard are the maintenance references. The index does not automatically validate the current state of every linked repository; use each repository's exact-head workflow results and dated evidence when making adoption decisions.
-
 ## Quickstart
+
+### Quickstart
 
 This repository is an index, not an installable geospatial stack. Choose the smallest repository that addresses your task, open its README, and install only that project's documented prerequisites. Do not install every stack dependency globally: GDAL, PostGIS/pgRouting, DuckDB, STAC services, and browser examples have different runtime requirements.
 
@@ -60,11 +48,32 @@ A safe starting sequence is:
 4. Run the validation command documented by that repository.
 5. Record the tested commit and environment when using results in a production workflow.
 
-## Who this is for
+### How to use this index
 
-Geospatial developers, GIS analysts, and data engineers who want one doorway into the whole series. Each linked repository documents its own examples and validation. This index is a subject-matter map, not proof that every repository is a production dependency or that the stack is deployed as one integrated system.
+Choose a repository by the problem you need to solve, then follow that repository's own prerequisites and quickstart. Treat the arrows in the diagram below as a conceptual workflow only: actual build-time, runtime, and data dependencies must be confirmed in each project's manifests, scripts, and deployment configuration.
 
-## The repositories
+For a repository relationship to be considered verified, document:
+
+- relationship type (build dependency, runtime dependency, data flow, deployment, or documentation only);
+- direction and interface (package, command, API, file format, or artifact);
+- version/compatibility expectation;
+- a reproducible test or configuration proving the connection.
+
+A green CI badge means the linked workflow passed for a commit; it does not establish production use, operational support, or end-to-end integration.
+
+## Examples / Patterns
+
+### Start with a working example
+
+Choose a GIS question and run one of the five evidence quickstarts below. They use local or synthetic fixtures, show the command and expected scope, and state what the result does not establish. This repository is the **documentation index** for the ZQM Computing cookbook series—not an installable stack, deployed service, or verified end-to-end integration.
+
+For the complete portfolio inventory and topic rationale, see the [annotated cookbook directory](https://github.com/ZQM-Computing/ZQM-Computing/blob/main/COOKBOOKS.md). Its entries describe intended coverage; they do not certify implementation completeness, current CI health, or production readiness.
+
+### Five answer-first GIS quickstarts
+
+Start with the [five hero cookbook evidence quickstarts](docs/five-hero-evidence-quickstarts.md): **DuckDB missing-coverage screening**, **COG source-integrity QA**, **measured GeoParquet/GeoJSON comparisons**, **STAC asset integrity**, and **offline GeoPandas spatial reasoning checks**. Each link leads to an actual example with a reproducible command and an explicit explanation of what its synthetic result cannot prove. This is a curated technical discovery path, not a verified customer case study or a claim of benchmark superiority.
+
+### The repositories
 
 ### Data & analysis
 
@@ -199,61 +208,7 @@ Geospatial developers, GIS analysts, and data engineers who want one doorway int
 | [instaloader-cookbook](https://github.com/ZQM-Computing/instaloader-cookbook) | A Instaloader cookbook — Instagram data collection from the command line |
 | [censys-cookbook](https://github.com/ZQM-Computing/censys-cookbook) | A Censys cookbook — internet scanning data from the command line |
 
-## How to use this index
-
-Choose a repository by the problem you need to solve, then follow that repository's own prerequisites and quickstart. Treat the arrows in the diagram below as a conceptual workflow only: actual build-time, runtime, and data dependencies must be confirmed in each project's manifests, scripts, and deployment configuration.
-
-For a repository relationship to be considered verified, document:
-
-- relationship type (build dependency, runtime dependency, data flow, deployment, or documentation only);
-- direction and interface (package, command, API, file format, or artifact);
-- version/compatibility expectation;
-- a reproducible test or configuration proving the connection.
-
-A green CI badge means the linked workflow passed for a commit; it does not establish production use, operational support, or end-to-end integration.
-
-## The stack
-
-```text
-Desktop (QGIS) → Conversion (GDAL) → Python (GeoPandas) → System of Record (PostGIS)
-  → Routing (pgRouting) → Analytical (DuckDB) → Columnar (GeoParquet)
-  → Raster (COG) → Discovery (STAC) → Frontend (MapLibre) → Grid (H3)
-  → Serving (OGC API – Features)
-```
-
-## Status
-
-**Status:** Active, public.
-
-**What this repository is:** The umbrella index for the ZQM Computing geospatial cookbook series — one doorway into every pattern repository, organized by stack layer from format conversion (GDAL) through storage and indexing (PostGIS, H3, GeoParquet) to serving (OGC API, STAC, vector tiles). It also carries the series' repository documentation standard.
-
-**What it contributes:** The map of the portfolio. Each linked repository documents its own layer in depth; this repository is how a reader finds the right one, and it is portfolio evidence of the breadth of the geospatial engineering practice behind ZQM Computing.
-
-**Standing:** This repository is a documentation index. Its references and its own CI should be verified independently; a completed documentation pass does not establish production readiness or end-to-end integration. The pattern repositories do not depend on this index at runtime, and no deployment depends on it.
-
-## Canonical repository manifest
-
-The [repository manifest](docs/repository-manifest.json) records the canonical slugs for every repository listed in this index. It is a documentation registry only—not a dependency graph, runtime integration claim, or deployment inventory. The consistency check runs in the standard unit-test suite. Run it locally with:
-
-```sh
-python -m unittest discover -s tests -p 'test_repository_manifest.py' -v
-```
-
-## Cookbook quality gates
-
-Use the [cookbook quality gates](docs/COOKBOOK_QUALITY_GATES.md) to assess reproducibility, behavioral correctness, runtime validation, integration evidence, and operational safety consistently across the series. The rubric distinguishes confirmed defects from work that has not yet been verified; it does not imply that every repository has passed.
-
-## Repository documentation standard
-
-Repository maintainers should follow the [geospatial repository documentation standard](docs/repository-documentation-standard.md) for prerequisites, reproducible examples, data provenance, CRS/SRID assumptions, dependency labels, and security guidance.
-
-## Validation
-
-The index and the linked example repositories have separate validation responsibilities. A green badge is useful only for the exact workflow and commit it represents; it is not proof that every linked repository has been tested or that the projects work together end to end.
-
-The index CI checks repository-table structure against the machine-readable [canonical repository manifest](docs/repository-manifest.json), validates owner/slug consistency, and checks local Markdown links. It does not live-check remote GitHub availability or prove linked examples run or integrate together. Update the manifest and README together when the indexed portfolio changes. See [the repository documentation standard](docs/repository-documentation-standard.md).
-
-## For engineering and environmental teams
+### For engineering and environmental teams
 
 For engineering and environmental teams evaluating paid workflow improvements,
 start with the [buyer guide](docs/workflow-services.md). It maps business needs
@@ -261,27 +216,27 @@ to verified synthetic demonstrations and supporting references, defines the
 proposed GIS Workflow Diagnostic and follow-on services, and distinguishes
 confirmed test evidence from unverified customer or deployment claims.
 
-## Proposed commercial service contracts
+### Proposed commercial service contracts
 
 The [machine-readable service contract registry](docs/commercial-service-contracts.json) records the proposed launch order for preliminary site screening, GIS automation and web GIS/APIs, along with required data provenance, coverage-state reporting, human review and delivery evidence. It is a **planning and QA contract**, not a claim that a product is launched, available worldwide, professionally certified or integrated across repositories. Existing [workflow service guidance](docs/workflow-services.md) remains the buyer-facing description of the separately scoped GIS Workflow Diagnostic.
 
-## Environmental planning resources
+### Environmental planning resources
 
 The [environmental planning GIS guide](docs/environmental-planning-resources.md) provides authoritative US/Florida data starting points, a reproducible preliminary screening workflow, an uncertainty-aware constraint matrix, and a map from planning tasks to the existing cookbooks. It explicitly separates desktop GIS screening from regulatory determinations and licensed professional services.
 
-## Related application: ZQM Observatory
+### Related application: ZQM Observatory
 
 [zqm-observatory](https://github.com/ZQM-Computing/zqm-observatory) is a separate public-data intelligence application that may reuse patterns documented by this cookbook series. It is not part of the cookbook index manifest, and the link does not assert runtime dependencies or end-to-end integration. See its [geospatial repository integration map](https://github.com/ZQM-Computing/zqm-observatory/blob/main/docs/geospatial-repository-integration.md) for proposed handoffs and the evidence required before calling them verified.
 
-## Shareable GIS demonstrations
+### Shareable GIS demonstrations
 
 The [content experiment register](docs/shareable-content-experiments.md) connects reproducible GIS examples to short-form explainers, comparison maps, #30DayMapChallenge prompts, and AI-versus-GIS verification. It distinguishes implemented examples from research ideas, enforces data-rights and scientific accuracy checks, and keeps ZQM Labs game concepts separate from ZQM Computing services.
 
-## Five hero cookbooks: 90-day evidence plan
+### Five hero cookbooks: 90-day evidence plan
 
 The [hero and Labs documentation execution register](docs/hero-cookbook-90-day-register.md) prioritizes **GeoPandas, STAC, DuckDB Spatial, GeoParquet and COG**, plus three distinct ZQM Labs learning/hosting surfaces. It includes source-directory inventory, runnable-example correctness gates, query-shaped documentation criteria, a staged 90-day plan, and truth requirements before a coordinated launch. The inventory is **not** a claim of measured referral traffic, passed latest-commit execution for every example, completed events or new revenue. Other cookbooks remain indexed without a superficial 90-repo launch push.
 
-## Rank 1: environmental GIS subcontracting evidence
+### Rank 1: environmental GIS subcontracting evidence
 
 For environmental consultants and engineering teams planning **permit exhibit
 data preparation, map series, parcel constraints screening, and QA/QC**, the
@@ -306,7 +261,7 @@ The ranked **commercial buyer use case** is separate from this repository's
 historical hero-cookbook density scoring and does not retroactively change
 that ranking.
 
-## Repository layout
+### Repository layout
 
 This repo is the index only:
 
@@ -320,13 +275,66 @@ geospatial-cookbooks/
 └── CONTRIBUTING.md
 ```
 
+## Validation
+
+### Validation
+
+The index and the linked example repositories have separate validation responsibilities. A green badge is useful only for the exact workflow and commit it represents; it is not proof that every linked repository has been tested or that the projects work together end to end.
+
+The index CI checks repository-table structure against the machine-readable [canonical repository manifest](docs/repository-manifest.json), validates owner/slug consistency, and checks local Markdown links. It does not live-check remote GitHub availability or prove linked examples run or integrate together. Update the manifest and README together when the indexed portfolio changes. See [the repository documentation standard](docs/repository-documentation-standard.md).
+
+### Cookbook quality gates
+
+Use the [cookbook quality gates](docs/COOKBOOK_QUALITY_GATES.md) to assess reproducibility, behavioral correctness, runtime validation, integration evidence, and operational safety consistently across the series. The rubric distinguishes confirmed defects from work that has not yet been verified; it does not imply that every repository has passed.
+
 ## Coordinate reference systems and spatial semantics
 
 This repository is an index of independent geospatial cookbooks, not a spatial dataset or processing pipeline. It does not define one global CRS/SRID, axis order, or unit convention. Each cookbook is responsible for documenting its own coordinate semantics, transformations, and validation limits; do not transfer CRS assumptions from one repository to another.
 
+## Data provenance and licensing
+
+The curated quickstarts use synthetic or local fixtures unless a cookbook explicitly documents a real external source. A synthetic test demonstrates only the bounded processing path and does not establish source rights, positional accuracy, regulatory validity, or production suitability. Each repository's own LICENSE governs its code; upstream data, libraries, container images, and external services retain their own terms. Follow the individual README's provenance and redistribution notes.
+
+## Performance and operational limits
+
+The five hero quickstarts and cookbook benchmarks are bounded, workload-specific evidence. They are not a cross-tool ranking, universal speedup claim, capacity guarantee, or production certification. Compare methods using representative data, pinned dependency versions, documented hardware, reproducible parameters, and explicit correctness checks.
+
+## Security
+
+Geospatial data can reveal homes, critical infrastructure, utility assets, field observations, and other sensitive locations. Review source rights, privacy classification, credentials, network exposure, and output destinations before running examples or publishing results. Never commit private datasets, credentials, signed URLs, or sensitive operational configuration. The index does not certify the security posture of its linked repositories.
+
 ## Relationships
 
+### Relationships
+
 This repository is the documentation index for the ZQM Computing geospatial cookbook series. Links in the catalogue describe related projects and workflows; they do not imply shared runtime dependencies, automated data flow, deployment coupling, or an integrated production stack unless a specific repository documents and validates that relationship.
+
+### The stack
+
+```text
+Desktop (QGIS) → Conversion (GDAL) → Python (GeoPandas) → System of Record (PostGIS)
+  → Routing (pgRouting) → Analytical (DuckDB) → Columnar (GeoParquet)
+  → Raster (COG) → Discovery (STAC) → Frontend (MapLibre) → Grid (H3)
+  → Serving (OGC API – Features)
+```
+
+## Maintenance
+
+### Maintenance
+
+Maintained by ZQM Computing as a documentation index. The canonical repository manifest, cookbook quality gates, and repository documentation standard are the maintenance references. The index does not automatically validate the current state of every linked repository; use each repository's exact-head workflow results and dated evidence when making adoption decisions.
+
+### Canonical repository manifest
+
+The [repository manifest](docs/repository-manifest.json) records the canonical slugs for every repository listed in this index. It is a documentation registry only—not a dependency graph, runtime integration claim, or deployment inventory. The consistency check runs in the standard unit-test suite. Run it locally with:
+
+```sh
+python -m unittest discover -s tests -p 'test_repository_manifest.py' -v
+```
+
+### Repository documentation standard
+
+Repository maintainers should follow the [geospatial repository documentation standard](docs/repository-documentation-standard.md) for prerequisites, reproducible examples, data provenance, CRS/SRID assumptions, dependency labels, and security guidance.
 
 ## Contributing
 
