@@ -13,9 +13,7 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![GitHub](https://img.shields.io/github/stars/ZQM-Computing/geospatial-cookbooks?style=social)
 [![CI](https://github.com/ZQM-Computing/geospatial-cookbooks/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/geospatial-cookbooks/actions/workflows/ci.yml)
 
-Explore the ZQM Computing geospatial cookbook series: practical GIS and spatial-data engineering examples for QGIS, GDAL, GeoPandas, PostGIS, DuckDB Spatial, GeoParquet, H3, STAC, Cloud Optimized GeoTIFFs, OGC APIs, and browser mapping. Each repository documents its own prerequisites and validation scope; the index does not imply a deployed end-to-end stack.
-
-For the **individual cookbook descriptions and inclusion rationales across the wider ZQM Computing portfolio**, see the [annotated cookbook directory](https://github.com/ZQM-Computing/ZQM-Computing/blob/main/COOKBOOKS.md). It explains what each of the 91 cookbook-named repositories is intended to cover and why it belongs in the collection. These are topic-level rationales, not proof of implementation completeness, CI health, or production readiness; check each repository's own README and current checks.
+The ZQM Computing geospatial cookbook series provides practical GIS and spatial-data engineering examples across desktop GIS, spatial databases, Python analysis, geospatial formats, data discovery, and web mapping. Each repository documents its own prerequisites and validation scope; this index does not imply a deployed end-to-end stack.
 
 ## Start with a working example
 
