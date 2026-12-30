@@ -101,9 +101,9 @@ Use [the installation contract](cookbook-installation-contract.md). A prerequisi
 | [holehe-cookbook](https://github.com/ZQM-Computing/holehe-cookbook) | README blob ece9580f91cf98091a7d7f40ab15ebafd71ce217; Offline service-check fixture uses stdlib. Holehe release/dependency versions not pinned; live checks can expose account associations. | Installation guide added and linked; runtime not verified | Pin upstream revision; only authorized email addresses; no bulk enumeration. |
 | [phoneinfoga-cookbook](https://github.com/ZQM-Computing/phoneinfoga-cookbook) | README blob 006b723723038b45475f8dc10b936ece5817bb92; Offline result fixture uses stdlib. PhoneInfoga release packaging/version not pinned; live phone research not tested. | Installation guide added and linked; runtime not verified | Verify exact release asset and checksum; only authorized phone numbers and passive sources. |
 | [blackbird-cookbook](https://github.com/ZQM-Computing/blackbird-cookbook) | README blob df7cbb2e403a27348a476f22150436cc9e4635bd; Offline account-result fixture uses stdlib. Blackbird release/dependencies and platform support not pinned; live checks not tested. | Installation guide added and linked; runtime not verified | Pin exact upstream revision; authorized usernames only, respect terms/rate limits and privacy. |
-| [waybackpy-cookbook](https://github.com/ZQM-Computing/waybackpy-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [instaloader-cookbook](https://github.com/ZQM-Computing/instaloader-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [censys-cookbook](https://github.com/ZQM-Computing/censys-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
+| [waybackpy-cookbook](https://github.com/ZQM-Computing/waybackpy-cookbook) | README blob 7ed72e066601010404b6a0e0397accdfe1d01c6c; Offline timestamp fixture uses stdlib. waybackpy version not pinned; live Internet Archive availability/save APIs not tested. | Installation guide added and linked; runtime not verified | Pin exact package release and validate API behavior within archive policy/rate limits; no live submissions during install checks. |
+| [instaloader-cookbook](https://github.com/ZQM-Computing/instaloader-cookbook) | README blob 273b5d9df19e35a8e63234c110857b58a6ae8d9f; Offline post fixture uses stdlib. Instaloader release/dependencies not pinned; authenticated session workflow explicitly gated. | Installation guide added and linked; runtime not verified | Pin exact upstream release; do not handle session cookies; collect only permitted public data. |
+| [censys-cookbook](https://github.com/ZQM-Computing/censys-cookbook) | README blob 001579dce1a22f358cd1a831e8b1e9d4bcdec573; Offline host-record fixture uses stdlib. Censys CLI release/package not pinned; API key required only for live queries. | Installation guide added and linked; runtime not verified | Pin CLI release and confirm CLI/SDK distinction; keep API key secret and live queries authorized. |
 
 ## Initial sample review (first ten manifest entries)
 
@@ -338,3 +338,18 @@ OSINT/security tools are not treated as generic install-and-run packages. The gu
 ### Safety boundary
 
 Account/session, breach, username, email, phone, DNS, and subdomain intelligence tooling must remain within explicit owner authorization and platform/provider terms. Offline fixtures remain the only default runnable path. Installation verification does not authenticate sessions, access breach data, or initiate external collection.
+
+
+## Detailed findings — tranche 10 (manifest entries 91–93)
+
+**Evidence date:** 2026-12-29. All three READMEs were inspected; each lacked a dedicated Installation section and guide. Added `docs/installation.md` and linked it from each README. No Internet Archive requests, Instagram sessions, Censys API calls, or live collection were performed.
+
+| Repository | Installation guide blob SHA | Guide commit |
+|---|---|---|
+| waybackpy-cookbook | 8179b3b4bc2bd76cd06fe6a7abed08f388e1ff05 | c3f4f7aafae5ba3fee5a82f206a843cbd422a99d |
+| instaloader-cookbook | 75dfbfeec86fda46e0127ba356184cc39b11a633 | 5cdc96e04725ecae7553a32c4a77577541e62d2d |
+| censys-cookbook | 7bf42d57cb9e1fde76446d2efeeb39b41352ddf8 | cdfac40700431ecf794a8cd53762034ae793d284 |
+
+### Final manifest tranche
+
+The repository manifest contains 93 cookbooks. Tranches 2–10 have now had installation guides added or verified and README links checked. The initial tranche (entries 1–10) still needs its per-repository guide/link audit and must not be treated as complete. No clean-machine installation verification has been performed across the 93-repository estate.
