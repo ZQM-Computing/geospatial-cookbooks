@@ -13,7 +13,6 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![GitHub](https://img.shields.io/github/stars/ZQM-Computing/geospatial-cookbooks?style=social)
 [![CI](https://github.com/ZQM-Computing/geospatial-cookbooks/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/geospatial-cookbooks/actions/workflows/ci.yml)
 
-
 ## Purpose and scope
 
 The ZQM Computing geospatial cookbook series provides practical GIS and spatial-data engineering examples across desktop GIS, spatial databases, Python analysis, geospatial formats, data discovery, and web mapping. Each repository documents its own prerequisites and validation scope; this index does not imply a deployed end-to-end stack.
@@ -35,8 +34,6 @@ Geospatial developers, GIS analysts, and data engineers who want one doorway int
 The index itself has no runtime prerequisites and is not installed. Each cookbook is an independent project with its own language/runtime, dependency set, license, data inputs, and validation commands. Read that repository's prerequisites before installing tools; do not install the entire geospatial stack globally.
 
 ## Quickstart
-
-### Quickstart
 
 This repository is an index, not an installable geospatial stack. Choose the smallest repository that addresses your task, open its README, and install only that project's documented prerequisites. Do not install every stack dependency globally: GDAL, PostGIS/pgRouting, DuckDB, STAC services, and browser examples have different runtime requirements.
 
@@ -277,8 +274,6 @@ geospatial-cookbooks/
 
 ## Validation
 
-### Validation
-
 The index and the linked example repositories have separate validation responsibilities. A green badge is useful only for the exact workflow and commit it represents; it is not proof that every linked repository has been tested or that the projects work together end to end.
 
 The index CI checks repository-table structure against the machine-readable [canonical repository manifest](docs/repository-manifest.json), validates owner/slug consistency, and checks local Markdown links. It does not live-check remote GitHub availability or prove linked examples run or integrate together. Update the manifest and README together when the indexed portfolio changes. See [the repository documentation standard](docs/repository-documentation-standard.md).
@@ -305,8 +300,6 @@ Geospatial data can reveal homes, critical infrastructure, utility assets, field
 
 ## Relationships
 
-### Relationships
-
 This repository is the documentation index for the ZQM Computing geospatial cookbook series. Links in the catalogue describe related projects and workflows; they do not imply shared runtime dependencies, automated data flow, deployment coupling, or an integrated production stack unless a specific repository documents and validates that relationship.
 
 ### The stack
@@ -319,8 +312,6 @@ Desktop (QGIS) → Conversion (GDAL) → Python (GeoPandas) → System of Record
 ```
 
 ## Maintenance
-
-### Maintenance
 
 Maintained by ZQM Computing as a documentation index. The canonical repository manifest, cookbook quality gates, and repository documentation standard are the maintenance references. The index does not automatically validate the current state of every linked repository; use each repository's exact-head workflow results and dated evidence when making adoption decisions.
 
