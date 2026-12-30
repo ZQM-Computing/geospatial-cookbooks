@@ -16,6 +16,10 @@ Use this checklist when creating or revising a ZQM Computing geospatial pattern 
 10. **Relationships** — list related repositories and label each link as documentation, build dependency, runtime dependency, data flow, or deployment relationship.
 11. **Maintenance** — supported versions, maintainer/contact, last verified date, and deprecation policy.
 
+## Installation contract
+
+Every installable cookbook MUST satisfy [the cookbook installation and environment contract](cookbook-installation-contract.md). A prerequisites list alone is insufficient: document and verify installation of required software, system packages, runtimes, language libraries, native dependencies, services, plugins and external tools. Include clean-checkout commands, supported platform/version matrix, dependency manifests/lockfiles, runtime verification, expected output, cleanup and troubleshooting. State an explicit installation status and exact tested commit/environment. Documentation-only repositories must say why no installation is required.
+
 ## Reproducible example contract
 
 Every example should be runnable without private data or credentials. Prefer small synthetic fixtures. Each example should state:
