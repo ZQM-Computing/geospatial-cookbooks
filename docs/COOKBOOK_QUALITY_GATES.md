@@ -34,6 +34,10 @@ For each cookbook, record pass/fail/not-verified with a link to evidence:
 - [ ] README claims match the current code and CI evidence.
 - [ ] Repository-to-repository relationships are labelled as documentation, build dependency, runtime dependency, data flow, or deployment; untested arrows remain conceptual.
 
+## Installation acceptance gate
+
+Do not award Level 1 (Reproducible) until a clean-checkout user can install every required prerequisite using the documented path and run a meaningful example. For every cookbook, record required versus optional dependencies, supported OS/architecture, tested toolchain versions, copyable install commands, manifests/lockfiles, service startup/health/teardown, credentials/network requirements, data rights/provenance, runtime verification, troubleshooting, cleanup, and explicit status with commit/date/environment evidence. A README that merely names dependencies does not pass. An installer not safely tested on a disposable environment is not proof of successful installation.
+
 ## Domain-specific evidence
 
 ### QGIS / GDAL / raster
