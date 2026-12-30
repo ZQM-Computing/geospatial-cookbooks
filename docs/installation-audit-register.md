@@ -101,9 +101,9 @@ Use [the installation contract](cookbook-installation-contract.md). A prerequisi
 | [holehe-cookbook](https://github.com/ZQM-Computing/holehe-cookbook) | README blob ece9580f91cf98091a7d7f40ab15ebafd71ce217; Offline service-check fixture uses stdlib; Holehe release/deps unpinned; live email-registration checks reveal personal account associations. | Existing guide linked; no live checks performed | Pin release and dependencies; limit to owned/authorized addresses; no bulk enumeration or account targeting. |
 | [phoneinfoga-cookbook](https://github.com/ZQM-Computing/phoneinfoga-cookbook) | README blob 006b723723038b45475f8dc10b936ece5817bb92; Offline phone-result fixture uses stdlib; PhoneInfoga release/OS asset unpinned; live lookups can reveal sensitive personal data. | Existing guide linked; no binary or live lookup | Pin OS/architecture release asset and checksum; authorized numbers only; no contact, account access or tracking. |
 | [blackbird-cookbook](https://github.com/ZQM-Computing/blackbird-cookbook) | README blob df7cbb2e403a27348a476f22150436cc9e4635bd; Offline account-result fixture uses stdlib; Blackbird release/dependencies unpinned; live username checks expose personal associations and can trigger provider defenses. | Existing guide linked; no tool install or live lookup | Pin exact source/deps; authorized usernames only; respect terms/rate limits; no access-control bypass or high-volume enumeration. |
-| [waybackpy-cookbook](https://github.com/ZQM-Computing/waybackpy-cookbook) | README blob 7ed72e066601010404b6a0e0397accdfe1d01c6c; Offline timestamp fixture uses stdlib. waybackpy version not pinned; live Internet Archive availability/save APIs not tested. | Installation guide added and linked; runtime not verified | Pin exact package release and validate API behavior within archive policy/rate limits; no live submissions during install checks. |
-| [instaloader-cookbook](https://github.com/ZQM-Computing/instaloader-cookbook) | README blob 273b5d9df19e35a8e63234c110857b58a6ae8d9f; Offline post fixture uses stdlib. Instaloader release/dependencies not pinned; authenticated session workflow explicitly gated. | Installation guide added and linked; runtime not verified | Pin exact upstream release; do not handle session cookies; collect only permitted public data. |
-| [censys-cookbook](https://github.com/ZQM-Computing/censys-cookbook) | README blob 001579dce1a22f358cd1a831e8b1e9d4bcdec573; Offline host-record fixture uses stdlib. Censys CLI release/package not pinned; API key required only for live queries. | Installation guide added and linked; runtime not verified | Pin CLI release and confirm CLI/SDK distinction; keep API key secret and live queries authorized. |
+| [waybackpy-cookbook](https://github.com/ZQM-Computing/waybackpy-cookbook) | README blob 7ed72e066601010404b6a0e0397accdfe1d01c6c; Offline Wayback timestamp fixture uses stdlib; optional waybackpy version unpinned; live availability/save requests contact Internet Archive and do not guarantee capture/authenticity. | Existing guide linked; package/API behavior unverified | Pin package and Python compatibility; use only authorized URLs; respect API/rate policy and distinguish archived content from authenticity. |
+| [instaloader-cookbook](https://github.com/ZQM-Computing/instaloader-cookbook) | README blob 273b5d9df19e35a8e63234c110857b58a6ae8d9f; Offline synthetic post fixture uses stdlib; Instaloader release/dependencies unpinned; authenticated collection is session-gated and no session data belongs in workflow. | Existing guide linked; no package install or live platform request | Pin upstream release and deps; no session cookie collection/storage; public data only where permitted, terms/privacy/rate limits. |
+| [censys-cookbook](https://github.com/ZQM-Computing/censys-cookbook) | README blob 001579dce1a22f358cd1a831e8b1e9d4bcdec573; Offline host-record fixture uses stdlib; Censys CLI package/version and CLI-vs-SDK interface unresolved; live queries require user-owned API key. | Existing guide linked; no API key or live query used | Confirm exact CLI distribution/version; store API key in secret manager; authorized scope and provider terms only. |
 
 ## Initial sample review (first ten manifest entries)
 
@@ -550,3 +550,22 @@ For every run, record repository commit, OS/distribution/architecture, runtime v
 | blackbird-cookbook | df7cbb2e403a27348a476f22150436cc9e4635bd | e14dfc4c4c550e56643e623e2582d96bfba80539 | Offline stdlib fixture; optional username-search tool. |
 
 **Operational boundary:** Installation documentation is not authorization to investigate an account, username, phone number, email address, IP, or domain. Future live integrations require explicit scope, provider terms, rate limits, privacy/retention controls, and user-managed credentials. Keep the offline fixture path the default.
+
+
+## Detailed findings — tranche 10 (manifest entries 91–93)
+
+**Evidence date:** 2026-12-29. All three README files and installation-guide links were inspected; all three guides already existed. No Internet Archive URL was queried or submitted, no Instagram session/account was accessed, and no Censys API key or host query was used.
+
+| Repository | README blob SHA | Installation guide blob SHA | Classification |
+|---|---|---|---|
+| waybackpy-cookbook | 7ed72e066601010404b6a0e0397accdfe1d01c6c | 8179b3b4bc2bd76cd06fe6a7abed08f388e1ff05 | Offline stdlib fixture; optional waybackpy API package unpinned. |
+| instaloader-cookbook | 273b5d9df19e35a8e63234c110857b58a6ae8d9f | 75dfbfeec86fda46e0127ba356184cc39b11a633 | Offline stdlib fixture; optional Instaloader, session-gated. |
+| censys-cookbook | 001579dce1a22f358cd1a831e8b1e9d4bcdec573 | 7bf42d57cb9e1fde76446d2efeeb39b41352ddf8 | Offline stdlib fixture; optional Censys CLI/API, exact package unresolved. |
+
+## Manifest-wide first-pass audit completion
+
+**First-pass source review complete: 93/93 repositories.** Every manifest entry has a README Installation section linked to `docs/installation.md`, and the audit register contains one unique row per repository. This is documentation coverage and source review only. It does not mean every upstream tool is installed, every external service is provisioned, or every example has passed a clean-machine test.
+
+**Clean-machine installation verification remains 0/93 in this audit.** Existing repository CI evidence is reported only with its actual scope; self-hosted-runner workflows identified in this register remain blocked from dispatch pending isolation and pull-request trust-boundary review.
+
+The remaining program is now dependency remediation and controlled validation: resolve version/lockfile gaps, harden unsafe examples, and execute only in isolated ephemeral environments. Do not use persistent ZQM hosts, production data, production credentials, or live third-party targets as install-test fixtures.
