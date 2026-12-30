@@ -61,16 +61,16 @@ Use [the installation contract](cookbook-installation-contract.md). A prerequisi
 | [mosquitto-cookbook](https://github.com/ZQM-Computing/mosquitto-cookbook) | Mosquitto 2.1.2; all patterns runtime-unvalidated. Anonymous listener is test-only; guide requires loopback and auth/TLS before non-local exposure. | Installation guide added; runtime not verified | Validate only in disposable environment; keep live service and host mutations gated. |
 | [portainer-cookbook](https://github.com/ZQM-Computing/portainer-cookbook) | Offline container-record fixture uses stdlib; live Portainer requires existing Docker host and secure Portainer deployment. Docker socket access is host-admin-equivalent. | Installation guide added; runtime not verified | Validate only in disposable environment; keep live service and host mutations gated. |
 | [caddy-cookbook](https://github.com/ZQM-Computing/caddy-cookbook) | Offline Caddyfile fixture uses stdlib; live proxy requires Caddy, backend and for public TLS a controlled domain/DNS/reachable challenges. No production DNS/firewall changes. | Installation guide added; runtime not verified | Validate only in disposable environment; keep live service and host mutations gated. |
-| [authelia-cookbook](https://github.com/ZQM-Computing/authelia-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [uptime-kuma-cookbook](https://github.com/ZQM-Computing/uptime-kuma-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [datahub-cookbook](https://github.com/ZQM-Computing/datahub-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [vaultwarden-cookbook](https://github.com/ZQM-Computing/vaultwarden-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [prefect-cookbook](https://github.com/ZQM-Computing/prefect-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [nifi-cookbook](https://github.com/ZQM-Computing/nifi-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [dlt-cookbook](https://github.com/ZQM-Computing/dlt-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [dbt-cookbook](https://github.com/ZQM-Computing/dbt-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [airflow-cookbook](https://github.com/ZQM-Computing/airflow-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [redpanda-cookbook](https://github.com/ZQM-Computing/redpanda-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
+| [authelia-cookbook](https://github.com/ZQM-Computing/authelia-cookbook) | Docker Compose + Python 3.11; pinned disposable Authelia/Caddy fixtures include runtime HTTP/identity spoof checks. Loopback-only, throwaway credentials; no production deployment certification. | Installation guide added; runtime status varies by path | Verify the documented isolated install and preserve security/data boundaries before promoting any pattern. |
+| [uptime-kuma-cookbook](https://github.com/ZQM-Computing/uptime-kuma-cookbook) | Offline stdlib fixture; live Uptime Kuma Docker service has no pinned version or Compose manifest in repo. | Installation guide added; runtime status varies by path | Verify the documented isolated install and preserve security/data boundaries before promoting any pattern. |
+| [datahub-cookbook](https://github.com/ZQM-Computing/datahub-cookbook) | Offline dataset-URN fixture uses stdlib; live DataHub needs full release-matched deployment and backing services, not merely Postgres/DuckDB. | Installation guide added; runtime status varies by path | Verify the documented isolated install and preserve security/data boundaries before promoting any pattern. |
+| [vaultwarden-cookbook](https://github.com/ZQM-Computing/vaultwarden-cookbook) | Synthetic SQLite/file backup drill is stdlib and does not use Vaultwarden schema; live integration/recovery unverified; never use real vault material. | Installation guide added; runtime status varies by path | Verify the documented isolated install and preserve security/data boundaries before promoting any pattern. |
+| [prefect-cookbook](https://github.com/ZQM-Computing/prefect-cookbook) | Python 3.11.17, Prefect 3.9.0, dlt 1.31.0, DuckDB 2.0.0 exact-head CI evidence; local DuckDB flow only, not server/worker/Postgres. | Installation guide added; runtime status varies by path | Verify the documented isolated install and preserve security/data boundaries before promoting any pattern. |
+| [nifi-cookbook](https://github.com/ZQM-Computing/nifi-cookbook) | NiFi 2.12.0 and Java 21; PostGIS optional. All four patterns design-only; no service or processor validation. | Installation guide added; runtime status varies by path | Verify the documented isolated install and preserve security/data boundaries before promoting any pattern. |
+| [dlt-cookbook](https://github.com/ZQM-Computing/dlt-cookbook) | dlt 1.31.0/Python 3.11+ target; examples design-only. Guide adds isolated dlt[duckdb] install; dependency lock and runtime verification remain. | Installation guide added; runtime status varies by path | Verify the documented isolated install and preserve security/data boundaries before promoting any pattern. |
+| [dbt-cookbook](https://github.com/ZQM-Computing/dbt-cookbook) | dbt Core 1.12.6 + dbt-postgres 1.11.0 documented; DuckDB adapter version unknown. All examples design-only; credentials must remain local/untracked. | Installation guide added; runtime status varies by path | Verify the documented isolated install and preserve security/data boundaries before promoting any pattern. |
+| [airflow-cookbook](https://github.com/ZQM-Computing/airflow-cookbook) | Airflow 2.10.5, Python 3.11+; install requires version/Python-matched constraints. Docker Compose profile is separate and runtime pending. | Installation guide added; runtime status varies by path | Verify the documented isolated install and preserve security/data boundaries before promoting any pattern. |
+| [redpanda-cookbook](https://github.com/ZQM-Computing/redpanda-cookbook) | Redpanda Docker and rpk prerequisites; no pinned image or verified deployment stack in README. Isolated broker and synthetic topics only. | Installation guide added; runtime status varies by path | Verify the documented isolated install and preserve security/data boundaries before promoting any pattern. |
 | [airbyte-cookbook](https://github.com/ZQM-Computing/airbyte-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
 | [meltano-cookbook](https://github.com/ZQM-Computing/meltano-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
 | [superset-cookbook](https://github.com/ZQM-Computing/superset-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
@@ -239,3 +239,34 @@ All ten repositories now contain `docs/installation.md` linked from their README
 - mosquitto-cookbook: `0cc2996035ae583a1514b24924aa13695af49d39`
 - portainer-cookbook: `f84b85cd3781a7fd4a332756fae577c7a7ce8d4f`
 - caddy-cookbook: `6354dbd6ec05dd156187b4db0ac9784cb76975fe`
+
+
+## Detailed findings — tranche 6 (manifest entries 51–60)
+
+**Evidence date:** 2026-12-29. Default-branch READMEs and selected dependency manifests were inspected. Installation guides were added and linked for all ten repositories. No software, services, models, databases, or workflows were executed.
+
+| Repository | README blob SHA | Installation finding |
+|---|---|---|
+| authelia-cookbook | 9f1757fa60a3eb1511e259f06a45050be8aaade1 | Docker Compose + Python 3.11; pinned local Authelia/Caddy fixture includes HTTP/auth/header checks. Loopback-only, synthetic credentials. |
+| uptime-kuma-cookbook | 7e08fbbd7e98dc44caa06762b8f5b5eb22584ec4 | Offline stdlib fixture; live Uptime Kuma version/Compose deployment not pinned. |
+| datahub-cookbook | cd93dcb55a281409285053d6371aa342ff507028 | Offline stdlib dataset-URN fixture; live DataHub requires release-matched full stack. |
+| vaultwarden-cookbook | 95178ce2c87b50ac57e8a3ba55d79b3cf5f89e75 | Synthetic SQLite/file backup drill; not Vaultwarden schema or live app recovery. |
+| prefect-cookbook | 365d17565f881422ab8b2dd38c18c30b8cd5b136 | Exact Python 3.11.17 / Prefect 3.9.0 / dlt 1.31.0 / DuckDB 2.0.0 local runtime evidence; no server/worker/Postgres proof. |
+| nifi-cookbook | 91b58851cbf2105640ec51fec679773bc2c50b65 | NiFi 2.12.0 and Java 21; all patterns design-only. |
+| dlt-cookbook | d1466588d90a4b86393e2bfc69a8b3aa32d956df | dlt 1.31.0/Python 3.11+; examples design-only; DuckDB extra install documented, lock/runtime evidence pending. |
+| dbt-cookbook | 3839374a270bc0cd180cd40d8f8a95e0c0368077 | dbt Core 1.12.6 + dbt-postgres 1.11.0; DuckDB adapter version unresolved; design-only. |
+| airflow-cookbook | 4514f02c799982db11fe033397cdd85b4f359911 | Airflow 2.10.5; must use Python-version-matched constraints; service deployment pending. |
+| redpanda-cookbook | afea8934e80cbad1ecd4afeced7f9c3c35f31e57 | Docker broker and rpk; no pinned deployment stack; use isolated broker and synthetic topics. |
+
+### Guides added in tranche 6
+
+- authelia-cookbook: `4b2baa27f95512f76f82fb02a39d49ffb0b94204`
+- uptime-kuma-cookbook: `eee840db4aa86c35c1cf699cc73208a4972da5f2`
+- datahub-cookbook: `c0280984151065700cfadc5856e355565bc17b59`
+- vaultwarden-cookbook: `816d785348db1daf7c6aae242da4c38c10c018f1`
+- prefect-cookbook: `c8c76e0f464cfa5562790c401091dafa3490edc7`
+- nifi-cookbook: `3e152f8910ce832c7462c1706a432bbce18d93a0`
+- dlt-cookbook: `71c2edac08b034297954c4076940ad2eeb523dcf`
+- dbt-cookbook: `439d98d9deb6e677e8a064ff1dd8b7b265b78551`
+- airflow-cookbook: `333a2a92f8e6d9105790d85e4ed331cf818cf413`
+- redpanda-cookbook: `640cc28e35825f1b5c1f49c126bea648744be9e4`
