@@ -707,3 +707,10 @@ These are static source findings and proposed corrections, not evidence of a suc
 - `mapproxy-cookbook`: static review found the example scripts used only `set -u`, did not fail when the server-readiness loop expired, used curl without HTTP failure enforcement, and could print success even when the expected capabilities layer was absent. The seed dry-run pipeline used `head`, which could mask the upstream command's failure status.
 - Draft PR [#2](https://github.com/ZQM-Computing/mapproxy-cookbook/pull/2) adds a shared fail-closed smoke helper, loopback-only binding, startup/process readiness checks, HTTP and expected-layer assertions, temporary log cleanup, strict seed dry-run handling, and corresponding installation documentation.
 - The PR is open and unmerged. All changes were read back from the branch and statically inspected. No MapProxy package was installed, no WMS source was contacted, no server was started, and no tile seeding occurred.
+
+
+## PostGIS database authentication and destructive-run guard — 2026-12-29
+
+- `postgis-cookbook`: Compose used PostgreSQL trust authentication, which allowed passwordless peers on the Compose network despite loopback-only host publication. The example runner executes `TRUNCATE ... RESTART IDENTITY CASCADE` against the synthetic demo tables, and `make reset` removes Compose volumes without a confirmation guard.
+- Draft PR [#57](https://github.com/ZQM-Computing/postgis-cookbook/pull/57) requires a unique local password via ignored `.env`, adds an example environment template, requires an explicit destructive-run acknowledgement, guards volume removal, and updates CI to generate a disposable password and acknowledge the fixture reload.
+- The PR is open and unmerged. Changed files were read back and statically checked. No Compose validation, container pull/start, database operation, SQL execution, or CI dispatch was performed. The workflow targets a persistent self-hosted runner whose isolation remains unverified.
