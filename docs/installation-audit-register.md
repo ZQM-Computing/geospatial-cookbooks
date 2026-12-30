@@ -433,3 +433,20 @@ The repository manifest contains 93 cookbooks. Tranches 2–10 have now had inst
 | mapproxy-cookbook | 0e4a2f743a4c1ad9161ca44acac66d311a74e2fd |
 | qgis-resources | 342643ad19a9433379bfbced57a8f6d776d7f965 |
 | qgis-cookbook | 8b6fba52f9da9f4887fdf176722134a0aeeba059 |
+
+
+## Execution validation blockers and next gate
+
+**Current audit environment:** Python 3.13.5 is available in the isolated working container; Docker is not installed; outbound DNS/network access to GitHub is unavailable. A read-only clone attempt failed because `github.com` could not be resolved. No package installation, container pull, vendor binary download, service startup, or live integration test was attempted.
+
+**Do not route this phase through persistent self-hosted runners.** Their identity, isolation, workspace cleanup, and public-PR exposure controls remain unverified in the wider ZQM estate. The next validation gate requires an isolated ephemeral runner or disposable VM with controlled egress, no production secrets, no shared mounts, and no privileged host access.
+
+Recommended execution order:
+
+1. Offline standard-library fixtures and Python-only cookbooks using isolated virtual environments.
+2. Pinned Python geospatial stacks (DuckDB, GeoPandas, H3, Rasterio, PySTAC, OSMnx, GeoParquet), recording GDAL/PROJ/GEOS/NumPy ABI details.
+3. Vendor GIS binaries (QGIS, GDAL, PDAL, GRASS, SAGA, WhiteboxTools, CloudCompare, ExifTool) on OS-specific disposable images.
+4. Disposable database/service stacks (PostGIS/pgRouting/pgSTAC, GeoServer, Martin, Elasticsearch, Redis/MQTT, Airbyte/Meltano, Superset, DataHub, Airflow, NiFi, MinIO, Grafana/Prometheus).
+5. Authorized passive intelligence integrations only after tool/version pinning; active scanners, account/session workflows, breach lookups, and third-party data queries remain separately approved and are not routine install tests.
+
+For every run, record repository commit, OS/distribution/architecture, runtime versions, dependency lock hashes, exact command, exit code, expected-output assertions, cleanup result, and any network/provider access. A successful package install alone is not a cookbook pass.
