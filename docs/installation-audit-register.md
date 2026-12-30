@@ -691,3 +691,12 @@ No package installs, database migrations, CI runs, or example executions were pe
 - `mapserver-cookbook`: installation guide distinguishes Windows MS4W from Linux distribution packages and correctly requires recording actual `mapserv`, `map2img`, and GDAL versions rather than inferring the bundled MapServer version from MS4W's release number. The local synthetic render is not an HTTP WMS or Windows service test; no install performed.
 
 No service was started, no live data published, and no CI dispatched.
+
+
+## Local database and tile-service safety remediation — 2026-12-29
+
+- `pgrouting-cookbook`: static review found the Compose demo published PostgreSQL on all host interfaces at port 5432 and committed the fixed `gis/gis` credential pair. Draft PR [#43](https://github.com/ZQM-Computing/pgrouting-cookbook/pull/43) changes the default host binding to `127.0.0.1:54330`, requires a unique `PGROUTING_PASSWORD` in an ignored local `.env`, adds `.env.example` and a PostgreSQL readiness healthcheck, and aligns setup docs. The PR is open and unmerged. No container or SQL example was run.
+- `martin-cookbook`: static review found `tests/smoke-test.sh` used Docker host networking and bound Martin to `0.0.0.0:13000`, while the docs described a loopback endpoint. Draft PR [#6](https://github.com/ZQM-Computing/martin-cookbook/pull/6) changes the listener to `127.0.0.1:13000` and aligns README/installation guidance. Host networking remains for disposable database reachability. The PR is open and unmerged. No container, database, or endpoint was started.
+- Both repositories' relevant CI workflows target persistent self-hosted `zqm-linux` runners. No workflow was dispatched; runner isolation remains unverified.
+
+These are static source findings and proposed corrections, not evidence of a successful local deployment or a verified fix in the default branch. The PRs must be reviewed and merged before the default-branch behavior changes.
