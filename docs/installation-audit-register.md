@@ -51,16 +51,16 @@ Use [the installation contract](cookbook-installation-contract.md). A prerequisi
 | [mapproxy-cookbook](https://github.com/ZQM-Computing/mapproxy-cookbook) | MapProxy 7.0.0 historical fleet observation; four patterns design-only. Isolated package install and version check documented; runtime configs unverified. | Installation guide added; runtime not verified | Verify exact OS/runtime and add clean-machine evidence before claiming reproducibility. |
 | [qgis-resources](https://github.com/ZQM-Computing/qgis-resources) | QGIS/PyQGIS must match; Python 3.12 pytest content checks are separate from QGIS runtime. Plugin has manual profile installation steps. QGIS version evidence differs across historical Linux/Windows snapshots. | Installation guide added; runtime not verified | Verify exact OS/runtime and add clean-machine evidence before claiming reproducibility. |
 | [qgis-cookbook](https://github.com/ZQM-Computing/qgis-cookbook) | QGIS 3.44.15 LTR/PyQGIS prerequisite; all four patterns design-only and CI does not launch QGIS. Vendor installation and runtime matching documented. | Installation guide added; runtime not verified | Verify exact OS/runtime and add clean-machine evidence before claiming reproducibility. |
-| [webodm-cookbook](https://github.com/ZQM-Computing/webodm-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [proxmox-ceph-operations](https://github.com/ZQM-Computing/proxmox-ceph-operations) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [ollama-fleet-cookbook](https://github.com/ZQM-Computing/ollama-fleet-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [minio-cookbook](https://github.com/ZQM-Computing/minio-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [nodered-cookbook](https://github.com/ZQM-Computing/nodered-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [grafana-cookbook](https://github.com/ZQM-Computing/grafana-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [prometheus-cookbook](https://github.com/ZQM-Computing/prometheus-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [mosquitto-cookbook](https://github.com/ZQM-Computing/mosquitto-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [portainer-cookbook](https://github.com/ZQM-Computing/portainer-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
-| [caddy-cookbook](https://github.com/ZQM-Computing/caddy-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
+| [webodm-cookbook](https://github.com/ZQM-Computing/webodm-cookbook) | Offline WebODM task fixture uses Python standard library. Live photogrammetry requires version-matched Docker Compose stack and authorized imagery; no pinned deployment is included. | Installation guide added; runtime not verified | Validate only in disposable environment; keep live service and host mutations gated. |
+| [proxmox-ceph-operations](https://github.com/ZQM-Computing/proxmox-ceph-operations) | Proxmox/Ceph operations scripts require pre-existing vendor CLIs; read-only reports distinguished from state-changing runbooks. No installer or host mutation authorized. | Installation guide added; runtime not verified | Validate only in disposable environment; keep live service and host mutations gated. |
+| [ollama-fleet-cookbook](https://github.com/ZQM-Computing/ollama-fleet-cookbook) | Python 3.11+, NumPy, Bash/curl/jq; Ollama required only for live calls. Model sync/pulls are mutating multi-GB operations and excluded from install verification. | Installation guide added; runtime not verified | Validate only in disposable environment; keep live service and host mutations gated. |
+| [minio-cookbook](https://github.com/ZQM-Computing/minio-cookbook) | MinIO source tag RELEASE.2025-10-15T17-29-55Z and Go toolchain required; build/runtime not validated. Only disposable loopback scratch server and throwaway credentials permitted. | Installation guide added; runtime not verified | Validate only in disposable environment; keep live service and host mutations gated. |
+| [nodered-cookbook](https://github.com/ZQM-Computing/nodered-cookbook) | Offline flow fixture uses stdlib; live Node-RED 5.0.9 and optional PostgreSQL/MQTT integrations are not tested. Vendor installation and version checks documented. | Installation guide added; runtime not verified | Validate only in disposable environment; keep live service and host mutations gated. |
+| [grafana-cookbook](https://github.com/ZQM-Computing/grafana-cookbook) | Grafana 13.2.4 target; four patterns design-only. Pattern 01 unsafe with real credentials (fixed /tmp cookie/response files, no HTTPS enforcement/reliable HTTP failure/cleanup); guide explicitly prohibits use against shared systems. | Installation guide added; runtime not verified | Validate only in disposable environment; keep live service and host mutations gated. |
+| [prometheus-cookbook](https://github.com/ZQM-Computing/prometheus-cookbook) | Prometheus 3.15.1 and windows_exporter 0.32.0 historical targets; no runtime checks. Guide documents promtool/version checks and disposable validation. | Installation guide added; runtime not verified | Validate only in disposable environment; keep live service and host mutations gated. |
+| [mosquitto-cookbook](https://github.com/ZQM-Computing/mosquitto-cookbook) | Mosquitto 2.1.2; all patterns runtime-unvalidated. Anonymous listener is test-only; guide requires loopback and auth/TLS before non-local exposure. | Installation guide added; runtime not verified | Validate only in disposable environment; keep live service and host mutations gated. |
+| [portainer-cookbook](https://github.com/ZQM-Computing/portainer-cookbook) | Offline container-record fixture uses stdlib; live Portainer requires existing Docker host and secure Portainer deployment. Docker socket access is host-admin-equivalent. | Installation guide added; runtime not verified | Validate only in disposable environment; keep live service and host mutations gated. |
+| [caddy-cookbook](https://github.com/ZQM-Computing/caddy-cookbook) | Offline Caddyfile fixture uses stdlib; live proxy requires Caddy, backend and for public TLS a controlled domain/DNS/reachable challenges. No production DNS/firewall changes. | Installation guide added; runtime not verified | Validate only in disposable environment; keep live service and host mutations gated. |
 | [authelia-cookbook](https://github.com/ZQM-Computing/authelia-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
 | [uptime-kuma-cookbook](https://github.com/ZQM-Computing/uptime-kuma-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
 | [datahub-cookbook](https://github.com/ZQM-Computing/datahub-cookbook) | Not yet inspected | Not verified | Inspect README, manifests, lockfiles, scripts, container definitions, OS/runtime requirements and actual install path; then record exact commit and tested environment. |
@@ -208,3 +208,34 @@ All ten repositories now contain `docs/installation.md` linked from their README
 - qgis-cookbook: `9837161f1031d8993e32d4c5004549055e7a362b`
 - osrm-cookbook: `8322ab27de7837b4fb0e1b56f19b74e771e98134`
 - pelias-cookbook: `99db610bfda3c7547a51ec52752fe77b6335c8ba`
+
+
+## Detailed findings — tranche 5 (manifest entries 41–50)
+
+**Evidence date:** 2026-12-29. Default-branch README files and existing setup/runbook guidance were inspected. Installation guides were added and linked in all ten repositories. No software was installed, services started, workflows dispatched, models pulled, or host configuration changed.
+
+| Repository | README blob SHA | Installation boundary |
+|---|---|---|
+| webodm-cookbook | 47ca50690337c4151af65ababed335da2c1ab0cd | Offline standard-library task fixture; live WebODM Compose stack and imagery pipeline not pinned or verified. |
+| proxmox-ceph-operations | a07e986c43fcd317ee7f4f12ddd9cca1dedb467f | Existing Proxmox/Ceph CLIs required. Read-only scripts separate from state-changing operational runbooks; not an installer. |
+| ollama-fleet-cookbook | 75a2dd1dae3cfb9629452bc302b5243e53ee8cb3 | Python 3.11+, NumPy, Bash/curl/jq; Ollama only for live operations; model synchronization excluded as mutating. |
+| minio-cookbook | 2b70b02599c9c3b1ac76f2f7ae817b14374a20bd | MinIO source tag and Go toolchain described; exact Go compatibility/build output remain unverified. |
+| nodered-cookbook | 0b632e9a234d16a1ece3997b6cd01a169fca4902 | Offline stdlib fixture; Node-RED 5.0.9 and optional Postgres/MQTT live integrations unverified. |
+| grafana-cookbook | de1d05ac5a19f56f519eea0745e57d54b96474ac | Grafana 13.2.4; unsafe API script must not use real credentials/shared instance until fixed. |
+| prometheus-cookbook | fd06c6951391432dbc7462d5e0a5f96f91cdfa83 | Prometheus 3.15.1 and windows_exporter 0.32.0; no runtime scrape/alert validation. |
+| mosquitto-cookbook | da52bb72f3253627f3d1772fc386a23a4dbafbe6 | Mosquitto 2.1.2; anonymous test config must remain local-only; broker runtime not validated. |
+| portainer-cookbook | 7002e8cf428bd7c0883c699bbaf5160f9fa4061a | Offline stdlib fixture; live service requires Docker host and careful Docker socket/admin security. |
+| caddy-cookbook | e1846cf90146f712f37ecfe30d52b774ee7d6daa | Offline stdlib fixture; live reverse proxy and public TLS prerequisites documented; no DNS/firewall changes. |
+
+### Guides added in tranche 5
+
+- webodm-cookbook: `ae33b083f71256b6c080ac08a77aa45ba80e1df8`
+- proxmox-ceph-operations: `737e8f6e2bd4dafb1dd7ed0c1ec6264b3177e098`
+- ollama-fleet-cookbook: `57bab0d66d71b9e6aed8a65a4670fb935b21d0da`
+- minio-cookbook: `cb62041c46f5d0036d4e34fa6ec57ff99ae7e4d0`
+- nodered-cookbook: `7fa8e092d917c7ef4f72fb95ca600065b3cd53b6`
+- grafana-cookbook: `55cc865beaabc75ae23adc5b0edc0d9a31ba732b`
+- prometheus-cookbook: `4ce9bf2120d2a866324efd0e14d159c9931d5ebf`
+- mosquitto-cookbook: `0cc2996035ae583a1514b24924aa13695af49d39`
+- portainer-cookbook: `f84b85cd3781a7fd4a332756fae577c7a7ce8d4f`
+- caddy-cookbook: `6354dbd6ec05dd156187b4db0ac9784cb76975fe`
