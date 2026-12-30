@@ -125,3 +125,8 @@ The following default-branch README blobs were fetched on 2026-12-29. This was a
 ## Execution order
 
 1. Audit core local geospatial stack first: GDAL, PROJ, GEOS, QGIS/PyQGIS, GeoPandas, Rasterio, PDAL, DuckDB Spatial, PostGIS/pgRouting, H3, GeoParquet and COG tooling.
+2. Audit database, service and infrastructure cookbooks: PostgreSQL extensions, STAC services, GeoServer/MapServer, TiTiler, Martin, Docker/Compose, Proxmox/Ceph, MinIO, Ollama and observability tools.
+3. Audit pipelines, visualization, desktop/field, and intelligence/OSINT repositories. OSINT/security tools must have authorization and target-scope safeguards in addition to installation steps.
+4. Add or correct each repository's README Installation section and docs/installation.md, dependency manifests/lockfiles, safe bootstrap/verify scripts, and exact tested environment.
+5. Validate on disposable/hosted isolated environments. Do not run untrusted cookbook install scripts on persistent zqm-linux or operator production hosts.
+6. Update this register only from fetched source and actual test evidence. Mark unknowns Not verified; never infer successful installation from static checks.
