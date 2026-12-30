@@ -1,15 +1,18 @@
 # AGENTS.md — ZQM-Computing/geospatial-cookbooks
 
 ## Identity
+
 - Repository: `ZQM-Computing/geospatial-cookbooks`
 - Brand context: ZQM Computing; verify actual ownership for shared or legacy components.
 - Visibility at installation: public.
 - Repository role: Public umbrella documentation index and standards surface for the ZQM Computing geospatial cookbook series, linking independent repositories across desktop GIS, spatial databases, Python, formats, discovery, and web mapping; not an installable stack or runtime dependency.
 
 ## Institutional context
+
 This is a public repository: include only approved public information. Do not copy private institutional records, client data, internal architecture, private endpoints, or operational details here. Request authorized context from the owner if nonpublic decisions are needed.
 
 ## Rules
+
 1. Read this file, README, contribution guidance, local instructions, and relevant source before changes. Stricter local instructions take precedence.
 2. Preserve disclaimers, privacy/licensing notices, synthetic-data labels, evidence limitations, and statements of what the system does not prove.
 3. Do not invent capabilities, metrics, provenance, test results, production readiness, live hosting, scheduled events, checkout, fulfillment, or deployment state.
@@ -22,11 +25,13 @@ This is a public repository: include only approved public information. Do not co
 10. Keep Computing and Labs distinct. Cross-brand dependencies require explicit ownership, interface, and data-flow contracts.
 
 ## Acceptance
+
 - Confirm scope and behavior from current source, not the repository name alone.
 - Update docs/provenance when interfaces, schemas, datasets, procedures, or public claims change.
 - Report outcome, evidence, blockers, and next action.
 
 ## Repository-specific operating boundaries
+
 - Treat this repository as an index and documentation standard, not proof that linked repositories are integrated, deployed, supported as one stack, or production-ready.
 - Verify each cookbook's own commit, license, prerequisites, source rights, CRS/units, sample-data status, and validation scope before reusing its examples.
 - Keep examples and quickstarts reproducible and public-safe. Preserve synthetic/sample labels and do not add Project Volusia, client, private endpoint, or internal infrastructure material.
