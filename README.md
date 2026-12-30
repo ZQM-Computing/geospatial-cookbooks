@@ -30,6 +30,10 @@ Geospatial developers, GIS analysts, and data engineers who want one doorway int
 
 **Standing:** This repository is a documentation index. Its references and its own CI should be verified independently; a completed documentation pass does not establish production readiness or end-to-end integration. The pattern repositories do not depend on this index at runtime, and no deployment depends on it.
 
+## Installation policy
+
+The index itself is not installed. Every installable repository in the cookbook manifest must provide a clean-checkout installation path, dependency/version contract, runtime verification, cleanup and troubleshooting under the [cookbook installation and environment contract](docs/cookbook-installation-contract.md). Each repository must state its installation status and tested environment. The umbrella index remains documentation-only; it does not install the entire stack.
+
 ## Prerequisites
 
 The index itself has no runtime prerequisites and is not installed. Each cookbook is an independent project with its own language/runtime, dependency set, license, data inputs, and validation commands. Read that repository's prerequisites before installing tools; do not install the entire geospatial stack globally.
