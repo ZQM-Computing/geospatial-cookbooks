@@ -700,3 +700,10 @@ No service was started, no live data published, and no CI dispatched.
 - Both repositories' relevant CI workflows target persistent self-hosted `zqm-linux` runners. No workflow was dispatched; runner isolation remains unverified.
 
 These are static source findings and proposed corrections, not evidence of a successful local deployment or a verified fix in the default branch. The PRs must be reviewed and merged before the default-branch behavior changes.
+
+
+## MapProxy smoke-script reliability remediation — 2026-12-29
+
+- `mapproxy-cookbook`: static review found the example scripts used only `set -u`, did not fail when the server-readiness loop expired, used curl without HTTP failure enforcement, and could print success even when the expected capabilities layer was absent. The seed dry-run pipeline used `head`, which could mask the upstream command's failure status.
+- Draft PR [#2](https://github.com/ZQM-Computing/mapproxy-cookbook/pull/2) adds a shared fail-closed smoke helper, loopback-only binding, startup/process readiness checks, HTTP and expected-layer assertions, temporary log cleanup, strict seed dry-run handling, and corresponding installation documentation.
+- The PR is open and unmerged. All changes were read back from the branch and statically inspected. No MapProxy package was installed, no WMS source was contacted, no server was started, and no tile seeding occurred.
